@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta Especial de raulito</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Notificación inicial -->
+    <div id="notification" class="notification">
+        <div class="notification-content">
+            <div class="notification-icon">✉️</div>
+            <div class="notification-text">
+                <p class="notification-title">Tienes un nuevo mensaje</p>
+                <p class="notification-subtitle">Revisa tu carta especial</p>
+            </div>
+            <div class="notification-close">&times;</div>
+        </div>
+    </div>
+
+    <!-- Carta animada -->
+    <div class="letter-container">
+        <div class="letter-image" id="letterContainer">
+            <div class="animated-mail">
+                <div class="back-fold"></div>
+                <div class="letter">
+                    <div class="letter-border"></div>
+                    <div class="letter-title"></div>
+                    <div class="letter-context"></div>
+                    <div class="letter-stamp">
+                        <div class="letter-stamp-inner"></div>
+                    </div>
+                </div>
+                <div class="top-fold"></div>
+                <div class="body"></div>
+                <div class="left-fold"></div>
+            </div>
+            <div class="shadow"></div>
+        </div>
+        <div class="instruction-text">
+        </div>
+    </div>
+
+    <!-- Modal de la carta abierta -->
+    <div id="letterModal" class="modal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div class="letter-paper" id="letterPaper">
+                <div class="letter-header">
+                    <h1 id="letterTitle">Carta Especial de raulito</h1>
+                    <div class="letter-date" id="letterDate">17 de julio, 2026</div>
+                </div>
+                <div class="letter-body" id="letterBody">
+                    <p class="greeting" id="greeting"></p>
+                    <p id="paragraph1"></p>
+                    <p id="paragraph2"></p>
+                    <p id="paragraph3"></p>
+                    <p id="paragraph4"></p>
+                    <p class="signature" id="signature1"></p>
+                    <p class="signature-name" id="signature2"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mensaje de amor final -->
+    <div id="loveMessage" class="love-message">
+        <p id="loveText"></p>
+    </div>
+
+    <script>
+        // Textos para el efecto typing
+        const letterTexts = {
+            greeting: "Para el amor de mi vida, mi Salmita ❤️ Mi amor",
+            paragraph1: "Hay personas que llegan a nuestra vida para enseñarnos algo, otras para quedarse un tiempo, pero tú... tú llegaste para cambiar la mía por completo. Desde el día en que entraste en mi corazón, entendí que el amor no era solamente una palabra bonita, sino una decisión que se toma todos los días. Y si hoy me preguntaran cuál es la mejor decisión que he tomado, respondería sin pensarlo dos veces: haberte amado y seguir eligiéndote cada día. Quiero que sepas algo que nace desde lo más profundo de mi alma. No importa cuántas personas existan en este mundo, no importa cuántas oportunidades aparezcan en mi camino, jamás encontraré a alguien que pueda ocupar el lugar que tú tienes en mi corazón. Porque ese lugar fue hecho únicamente para ti. A veces me pongo a pensar en todo lo que hemos vivido: nuestras salidas, nuestras aventuras, nuestras risas, los momentos en los que nos abrazamos sin decir una sola palabra porque el silencio también sabía decir te amo. Pienso en cada recuerdo y me doy cuenta de que todos tienen algo en común: tú eres la razón por la que esos momentos se volvieron inolvidables. Mi amor, sé que en ocasiones pueden aparecer dudas o miedos. Sé que el mundo está lleno de historias donde las personas fallan, engañan o dejan de amar. Incluso existe ese dicho que dice que el diablo es puerco. Pero quiero que escuches esto con toda la confianza del mundo. Mi amor por ti es mucho más fuerte que cualquier tentación, que cualquier distancia, que cualquier problema o que cualquier persona que pueda cruzarse en mi camino.",
+            paragraph2: " Yo no quiero buscar a nadie más porque ya encontré a la mujer que siempre había esperado. Tú eres mi hogar, mi paz, mi felicidad y el lugar donde quiero descansar mi corazón por el resto de mi vida. Nunca quisiera que te sintieras insuficiente, porque para mí eres mucho más de lo que alguna vez soñé. Eres hermosa cuando sonríes, cuando haces tus bromas, cuando te emocionas, cuando me abrazas, cuando me miras con esos ojos que parecen hablar sin decir una sola palabra. Incluso en tus días difíciles, cuando sientes que no eres perfecta, quiero que recuerdes esto: para mí eres exactamente la mujer con la que quiero construir mi futuro. No pienso cambiarte por nadie. No pienso engañarte por nadie. No pienso dejar de amarte porque aparezca alguien más. Porque cuando uno ama de verdad, no anda buscando reemplazos. Cuando uno ama de verdad, cuida lo que tiene como el tesoro más grande de su vida. Y ese tesoro eres tú. Quiero ser el hombre que te haga sentir segura, el que se quede cuando las cosas sean difíciles, el que tome tu mano cuando tengas miedo, el que celebre tus victorias y el que se siente contigo cuando las lágrimas aparezcan. Quiero que siempre tengas la certeza de que, mientras Dios me permita seguir aquí, vas a tener un corazón que late completamente por ti. Sueño con el día en que podamos mirar hacia atrás, siendo viejitos, con el cabello lleno de canas y las manos llenas de arrugas, y decirnos con una sonrisa: Lo logramos. Nos elegimos todos los días y nunca dejamos de amarnos.",
+            paragraph3: "Porque ese es mi sueño. No un amor de unos meses. No un amor de unos años. Sino toda una vida a tu lado. Si alguna vez llegas a dudar de cuánto te amo, vuelve a leer esta carta. Imagina que estoy abrazándote muy fuerte mientras acaricio tu cabello y te digo al oído que eres el amor de mi vida. Que desde el fondo de mi corazón le agradezco a Dios por haberte puesto en mi camino. Que todos los días le pido seguir cuidando este amor tan bonito que hemos construido. Prometo seguir esforzándome por hacerte feliz. Prometo respetarte, escucharte, apoyarte y elegirte una y otra vez, porque el amor verdadero no se demuestra con una sola promesa, sino con miles de acciones. Gracias por existir. Gracias por ser mi novia. Gracias por regalarme el privilegio de conocer el amor más bonito que he sentido. No sé qué me depare el futuro, pero sí sé una cosa con absoluta certeza: Mientras mi corazón siga latiendo, cada latido llevará tu nombre.",
+            paragraph4: "Y cuando pasen los años, seguiré viéndote con los mismos ojos enamorados con los que te miro hoy. Porque tú no eres una etapa de mi vida. Tú eres el amor de mi vida. Te amo con todo mi corazón, con toda mi alma y con todas las fuerzas que existen dentro de mí. Hoy. Mañana. Y, si Dios me lo permite... Por toda la eternidad.",
+            signature1: "❤️ Con todo mi amor",
+            signature2: "Tu Raulito, quien jamás dejará de elegirte."
+        };
+        const loveMessageText = "Te amo mucho";
+
+        // Función para efecto typing
+        function typeText(element, text, speed = 30) {
+            return new Promise((resolve) => {
+                element.textContent = '';
+                let i = 0;
+                const timer = setInterval(() => {
+                    if (i < text.length) {
+                        element.textContent += text.charAt(i);
+                        i++;
+                    } else {
+                        clearInterval(timer);
+                        resolve();
+                    }
+                }, speed);
+            });
+        }
+
+        // Función para mostrar la carta con typing
+        async function showLetterWithTyping() {
+            const modal = document.getElementById('letterModal');
+            const letterPaper = document.getElementById('letterPaper');
+            
+            // Mostrar modal con animación
+            modal.style.display = 'block';
+            modal.classList.add('modal-show');
+            
+            // Animación de entrada del papel
+            setTimeout(() => {
+                letterPaper.classList.add('letter-entrance');
+            }, 100);
+
+            // Esperar a que termine la animación de entrada
+            setTimeout(async () => {
+                // Typing secuencial de cada párrafo
+                await typeText(document.getElementById('greeting'), letterTexts.greeting, 40);
+                await new Promise(resolve => setTimeout(resolve, 500));
+                
+                await typeText(document.getElementById('paragraph1'), letterTexts.paragraph1, 25);
+                await new Promise(resolve => setTimeout(resolve, 300));
+                
+                await typeText(document.getElementById('paragraph2'), letterTexts.paragraph2, 25);
+                await new Promise(resolve => setTimeout(resolve, 300));
+                
+                await typeText(document.getElementById('paragraph3'), letterTexts.paragraph3, 25);
+                await new Promise(resolve => setTimeout(resolve, 300));
+                
+                await typeText(document.getElementById('paragraph4'), letterTexts.paragraph4, 25);
+                await new Promise(resolve => setTimeout(resolve, 500));
+                
+                await typeText(document.getElementById('signature1'), letterTexts.signature1, 35);
+                await new Promise(resolve => setTimeout(resolve, 200));
+                
+                await typeText(document.getElementById('signature2'), letterTexts.signature2, 35);
+            }, 800);
+        }
+
+        // Función para cerrar la carta
+        function closeLetter() {
+            const modal = document.getElementById('letterModal');
+            const letterPaper = document.getElementById('letterPaper');
+            const loveMessage = document.getElementById('loveMessage');
+            
+            // Animación de salida
+            letterPaper.classList.add('letter-exit');
+            
+            setTimeout(() => {
+                modal.classList.remove('modal-show');
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                    letterPaper.classList.remove('letter-entrance', 'letter-exit');
+                    
+                    // Limpiar textos
+                    Object.keys(letterTexts).forEach(key => {
+                        const element = document.getElementById(key);
+                        if (element) element.textContent = '';
+                    });
+                    
+                    // Mostrar mensaje de amor
+                    loveMessage.classList.add('show');
+                    typeText(document.getElementById('loveText'), loveMessageText, 100);
+                    
+                    // Ocultar mensaje después de 4 segundos
+                    setTimeout(() => {
+                        loveMessage.classList.remove('show');
+                    }, 4000);
+                }, 300);
+            }, 500);
+        }
+
+        // Mostrar notificación al cargar la página
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('notification').classList.add('show');
+                
+                // Auto-ocultar notificación después de 5 segundos
+                setTimeout(() => {
+                    document.getElementById('notification').classList.remove('show');
+                }, 5000);
+            }, 1000);
+        });
+
+        // La notificación ahora solo se cierra, no abre la carta
+        document.querySelector('.notification-close').addEventListener('click', function(e) {
+            e.stopPropagation();
+            document.getElementById('notification').classList.remove('show');
+        });
+
+        // Solo la carta abre el modal
+        document.getElementById('letterContainer').addEventListener('click', function() {
+            document.getElementById('notification').classList.remove('show');
+            showLetterWithTyping();
+        });
+
+        // Cerrar modal
+        document.getElementById('closeModal').addEventListener('click', function() {
+            closeLetter();
+        });
+
+        // Cerrar modal haciendo clic en el overlay
+        document.getElementById('modalOverlay').addEventListener('click', function() {
+            closeLetter();
+        });
+    </script>
+</body>
+</html>
